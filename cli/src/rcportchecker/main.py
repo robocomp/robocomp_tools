@@ -372,7 +372,10 @@ def ports(port: Optional[int] = None,
         rcportchecker.print_port_listing(show_all, lower, interface)
 
 @app.command(name="fix")
-def fix():
+def fix(
+        path: Optional[Path] = None,
+        verbose: bool = typer.Option(False, "--verbose", "-v", help="increase output verbosity"),
+        ):
     rcportchecker = RCPortChecker(verbose, path)
     rcportchecker.other()
 
